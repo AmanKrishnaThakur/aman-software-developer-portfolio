@@ -1,13 +1,13 @@
 ---
-import { ArrowUpRight, Clapperboard, CloudSun, Gamepad2 } from "@lucide/astro";
+import { ArrowUpRight, Clapperboard, CloudSun, Gamepad2, NotebookPen } from "@lucide/astro";
 import { featuredProject, personalProjects, moreProjects } from "../data/projects";
-const projectIcons = [Clapperboard, CloudSun, Gamepad2];
+const projectIcons = [NotebookPen, Clapperboard, CloudSun, Gamepad2];
 ---
 <section id="projects" class="section work-section">
   <div class="shell">
     <div class="section-head">
       <div><p class="eyebrow"><span class="index">02 //</span> Selected work</p><h2>Selected projects.</h2></div>
-      <p class="copy">Production work, followed by personal projects<br class="hidden md:block" /> in JavaScript and the browser.</p>
+      <p class="copy">Production work, followed by full-stack<br class="hidden md:block" /> and browser projects.</p>
     </div>
     <article class="professional-work">
       <div>
@@ -28,14 +28,34 @@ const projectIcons = [Clapperboard, CloudSun, Gamepad2];
             <h4>{project.title}</h4>
             <p class="copy">{project.description}</p>
             <div class="tags">{project.stack.map((item) => <span>{item}</span>)}</div>
-            <p class="project-state"><span class:list={["status-square", { "status-progress": project.status === "In Progress" }]} aria-hidden="true"></span>{project.status}</p>
+            <div class="project-state">
+              <span class="project-status"><span class:list={["status-square", { "status-progress": project.status === "In Progress" }]} aria-hidden="true"></span>{project.status}</span>
+              {(project.href || project.repo) && (
+                <div class="project-links">
+                  {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" class="text-link">{project.cta ?? "Live demo"} <ArrowUpRight size={14} /></a>}
+                  {project.repo && <a href={project.repo} target="_blank" rel="noopener noreferrer" class="text-link">GitHub <ArrowUpRight size={14} /></a>}
+                </div>
+              )}
+            </div>
           </article>
         );
       })}
     </div>
     <h3 class="secondary-title">More JavaScript projects</h3>
-    <div class="secondary-grid">
-      {moreProjects.map((project) => <article class="secondary-project"><h4>{project.title}</h4><p class="copy">{project.description}</p></article>)}
+    <div class="secondary-list">
+      {moreProjects.map((project, index) => (
+        <article class="secondary-project">
+          <div class="secondary-meta">
+            <span class="secondary-index">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h4>{project.title}</h4>
+              <p class="secondary-category">{project.category}</p>
+            </div>
+          </div>
+          <p class="copy">{project.description}</p>
+          <div class="tags">{project.stack.map((item) => <span>{item}</span>)}</div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

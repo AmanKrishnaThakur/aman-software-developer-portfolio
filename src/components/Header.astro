@@ -49,9 +49,13 @@ const nav = [
   let scheduled = false;
   function updateActiveSection() {
     let active = "";
-    document.querySelectorAll<HTMLElement>("main section[id]").forEach((section) => {
+    const sections = document.querySelectorAll<HTMLElement>("main section[id]");
+    sections.forEach((section) => {
       if (section.getBoundingClientRect().top <= 160) active = `#${section.id}`;
     });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24 && sections.length > 0) {
+      active = `#${sections[sections.length - 1].id}`;
+    }
     sectionLinks.forEach((link) => {
       if (link.getAttribute("href") === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
